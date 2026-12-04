@@ -1,0 +1,4 @@
+interface:
+  display_name: "C++ Engineer"
+  short_description: "Expert C++17 engineering and native debugging guidance"
+  default_prompt: "Use $cpp-engineer to review and improve this C++ change safely."

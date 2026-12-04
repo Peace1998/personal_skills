@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent C++ Style"
+  short_description: "Apply src/agent C++17 and CMake conventions"
+  default_prompt: "Use $agent-cpp-style to implement this change consistently with src/agent."
