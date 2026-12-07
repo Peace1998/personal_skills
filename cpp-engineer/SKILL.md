@@ -19,7 +19,7 @@ Provide expert engineering guidance for C++17 projects while preserving C++11 co
    changes (new module, state machine, concurrency, protocol/接口 change), make the proposal a
    compact design: 现状与约束 → 方案（含备选与取舍）→ 影响面（行为兼容性、并发与生命周期、错误路径）→
    测试点（正常/边界/失败路径）→ 风险与回滚. Do not start editing before this is stated.
-4. Pause for confirmation before architectural changes or large refactors. Do not make a large refactor without approval.
+4. **Prefer business-layer and protocol-layer changes.** For non-architecture work, avoid modifying low-level architecture or core logic; pause for confirmation before architectural changes, core-logic changes, or large refactors. Do not make them without approval.
 5. Keep implementation changes focused and reviewable.
 6. Validate the affected path and report results and limitations.
 

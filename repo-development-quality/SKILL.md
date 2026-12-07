@@ -32,6 +32,9 @@ operations.
 - **Prefer the smallest coherent change.** Reuse existing patterns and components when
   appropriate. Avoid unrelated cleanup, speculative abstractions, broad refactors, unnecessary
   dependencies, and gratuitous formatting.
+- **Business/protocol layer first.** For non-architecture work, prefer business-layer and
+  protocol-layer changes. Avoid modifying low-level architecture or core logic; if such a
+  change is genuinely required, stop and confirm with the user before implementing it.
 - **Verify claims.** Never say a build, test, static analysis, or review passed unless it was
   actually run and its result was checked.
 - **Independent review is separate from self-review.** Before declaring completion, use a

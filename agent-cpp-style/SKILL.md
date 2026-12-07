@@ -10,6 +10,12 @@ description: Apply the established C++17, CMake, GoogleTest, behavior-tree, form
 Keep changes in `src/agent` consistent, focused, and compatible with its nested C++17/CMake
 project.
 
+## Change Layer: Business and Protocol First
+
+For non-architecture work, the first principle is to modify business-layer and protocol-layer
+code. Avoid changes to low-level architecture or core logic; when such a change is genuinely
+required, confirm with the user before implementing it.
+
 ## Establish the Local Contract
 
 1. Locate the package root from the target file; do not assume a fixed workspace path.

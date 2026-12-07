@@ -35,6 +35,9 @@ Constraints to apply by default:
 - Do **not** introduce new third-party dependencies unless the task requires it and none of the existing dependencies cover it — call this out explicitly if it happens
 - Do **not** run compilation or build commands and do **not** add or update unit tests by default; perform these only when the user explicitly requests them
 - Keep the change scoped to what was asked; resist the urge to refactor adjacent code
+- **Prefer business-layer and protocol-layer changes.** For non-architecture work, avoid
+  modifying low-level architecture or core logic; if such a change is genuinely required,
+  confirm with the user before implementing it
 - If the existing code has inconsistent style in different places, default to whichever pattern is used in the most similar/nearby existing code
 - **For languages with a project-pinned formatter (`.clang-format`, `.prettierrc`, …), verify
   mechanically instead of by eye.** Run the formatter on the touched files as a final check.
