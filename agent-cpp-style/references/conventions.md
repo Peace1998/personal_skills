@@ -55,8 +55,8 @@ observable rules below. Match them while writing so the generated code is alread
   `if (result.overweight && !overweight_active) {`, `... != 0 &&`.
 - Align call-argument continuation under the opening paren; use continuation indent for
   assignment and boolean-expression continuations.
-- Keep `//` line comments aligned with the surrounding code. Chinese or English comments are both
-  acceptable; match the neighboring file.
+- Keep `//` line comments aligned with the surrounding code. Write code comments in concise,
+  clear Chinese; keep them short and only where intent is not obvious from the code.
 - Use `#pragma once` where neighboring public headers do.
 - Use PascalCase for types and `UPPER_SNAKE_CASE` for constants when repository instructions
   require them. Follow applicable repository instructions for new function and variable names.
@@ -65,6 +65,13 @@ observable rules below. Match them while writing so the generated code is alread
 ## Implementation Practices
 
 - Prefer `const` and references when they clarify ownership and avoid copies.
+- Prefer simple, explicit state logic over multi-state machinery. If variants differ only in a
+  parameter, compute it once on entry from the current input and reuse the same state/helper;
+  avoid extra enum values, ad-hoc flags, and mid-state switching between equivalent branches.
+  Normalize stale/invalid input to an existing fallback category and reuse its branch instead of
+  writing a parallel branch.
+- Split dense per-frame updates or condition calculations into small anonymous-namespace
+  helpers with descriptive names, and keep comments explicit about which condition is meant.
 - Prefer RAII, standard smart pointers, and scoped locks over manual resource management.
 - Keep critical sections narrow, preserve lock ordering, and make worker-thread shutdown explicit.
 - Validate pointers, indices, message fields, state transitions, timing assumptions, and partial

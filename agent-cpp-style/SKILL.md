@@ -22,7 +22,8 @@ required, confirm with the user before implementing it.
 2. Read the workspace `CLAUDE.md` and `src/agent/code-review.md` (the mandatory review rules), the
    package `.clang-format`, and the nearest related header, implementation, test, and
    `CMakeLists.txt` before editing. There is no `AGENTS.md` in this package — do not go looking
-   for one.
+   for one. Read these once per task as design context; for subsequent edits read only the
+   `file:line` ranges the change touches rather than re-reading whole files or the package.
 3. Resolve conflicts in this order: current user request, repository instructions, executable
    configuration, neighboring maintained code, then general C++ guidance.
 4. Treat stale comments and isolated legacy patterns as evidence, not rules. For example,
@@ -44,6 +45,17 @@ Read [references/conventions.md](references/conventions.md) before changing code
 - Match the surrounding module's namespace, naming, logging, ownership, and error-handling
   patterns. Follow repository instructions for new identifiers; do not rename legacy identifiers
   merely to normalize style.
+- Write code comments in concise, clear Chinese. Keep them short and limited to non-obvious
+  intent or constraints; do not restate what the code already says. State conditions by name or
+  meaning (for example `condition_ok`), never with opaque shorthand like "C 成立".
+- **Keep state machines and branching simple.** When several branches differ only by a
+  parameter (duration, threshold, level), reuse one state and helper, compute that parameter
+  once at entry from the current input, and avoid extra state kinds, flags, or mid-wait
+  reclassification branches. Normalize invalid/stale input to a defined fallback category at
+  entry and reuse that category's branch instead of duplicating logic.
+- Extract cohesive sub-steps (for example streak/counter updates or per-frame condition
+  evaluation) into small file-local helpers when they make the main decision path readable;
+  do not add indirection for its own sake.
 - Prefer RAII and scoped locking. Trace ownership, lifetime, thread shutdown, lock ordering, and
   error propagation when the affected path is concurrent or stateful.
 - Do not add or update GoogleTest targets by default. Do this only when the user explicitly

@@ -24,6 +24,11 @@ operations.
 - **Understand before editing.** Do not start implementation based only on the user's
   description, a README, filenames, or a quick directory listing. Establish how the repository
   is structured and how the affected behavior currently works.
+- **Broad reading belongs to the design phase only.** Invest in prior knowledge (repository
+  report, call chains, tests, similar implementations, relevant docs) while establishing the
+  design. Once implementation starts, switch to targeted reading: locate with search, then read
+  only the lines needed for the current edit. Do not re-read whole files, whole reports, or
+  unrelated modules already understood; keep input token use proportional to the change.
 - **Requirements are the source of truth.** Do not invent business rules, silently reinterpret
   acceptance criteria, or solve a broader problem than the user asked for.
 - **Pause on material uncertainty.** Ask the user when an unresolved question could change
@@ -44,12 +49,48 @@ operations.
 - **Protect the user's work.** Inspect Git state before editing. Do not overwrite, revert,
   stage, commit, stash, or otherwise alter pre-existing user changes unless explicitly
   requested.
+- **No unsolicited regression-test design.** Do not design, generate, or propose regression
+  test cases, fixtures, harness changes, or test plans (for example new regression case
+  files, test behavior-tree XML, mock/simulation infrastructure, or a "回归" section in a
+  design document) unless the user explicitly asks for regression tests. Verify the change
+  with existing tests and the tests the acceptance criteria directly require; when you see an
+  untested risk, report it as a suggestion instead of writing the regression design.
 
 ## Required workflow
 
 Follow the gates in order. A gate may be reported as blocked, but must not be silently
 skipped. For a trivial change, scale the depth of investigation and testing to risk; do not
 skip requirement alignment, Git-state inspection, or independent review.
+
+## Reading budget by phase
+
+Two reading modes, split at the design/implementation boundary. Broad reading is an
+investment that pays off only once; repeating it during every edit wastes input tokens and
+context.
+
+- **Design phase (Gate 0–Gate 3): read broadly.** Load the repository cognition report, the
+  affected module map, entry points, call chains, tests, similar/prior implementations, and
+  relevant documents. This is the phase where being thorough is correct.
+- **Implementation phase (Gate 4 onward): read narrowly.** Read only the code lines and
+  document passages that the current edit depends on. Use the anchors and conclusions recorded
+  in Gate 3 instead of re-deriving them.
+
+Token-economy tactics for the implementation phase:
+
+1. **Locate before reading.** Use search (grep, symbol lookup, targeted `find`) to get the
+   exact `file:line`, instead of opening whole directories or whole files to find it.
+2. **Read a window, not a file.** Prefer `Read` with `offset`/`limit` around the target
+   function, struct, or call site. Widen only when the edit genuinely depends on more context.
+3. **Reuse design anchors.** Record the affected functions/interfaces as `file:line` anchors
+   during Gate 3; implementation reads those anchors directly.
+4. **Do not re-read.** Skip files, modules, reports, and test files already understood in the
+   design phase. Read only the relevant section of the cognition report, never the whole
+   report again.
+5. **Tests: read the cases that cover the change,** not the entire test file or suite.
+6. **State what was read.** Mention the specific `file:line` ranges inspected, so the
+   narrowing is visible and auditable.
+7. **Broaden deliberately.** If more context is required, name the concrete question that
+   forced the expansion. Do not read "just in case".
 
 ## Gate 0 — Establish the working context
 
@@ -216,6 +257,9 @@ current implementation tracing.
   repository report used/created, affected module responsibilities, relevant execution path,
   reusable interfaces, tests, and any knowledge gaps. Do not dump the entire repository
   report into chat.
+- Record the concrete anchors (`file:line`, symbol names) for the functions, interfaces,
+  configuration, and tests the change will touch. Implementation uses these anchors to read
+  narrowly instead of re-exploring.
 
 **Stop condition**: If no suitable report exists and the agent cannot create one, or if the
 affected module, call chain, ownership boundary, or existing behavior is not understood well
@@ -265,8 +309,13 @@ Before editing, prepare a concise implementation plan:
 - Existing components or patterns to reuse, and why they fit.
 - Intended behavior and key logic flow.
 - Files/modules likely to change, with each file's responsibility in the change.
+- **Implementation anchors**: exact `file:line` ranges and symbols for the functions,
+  interfaces, configuration keys, and tests involved, plus the call-chain conclusions already
+  established. These let Gate 4 read narrowly instead of repeating discovery.
 - Interfaces, data contracts, state, and error paths affected.
-- Tests to add or update, including relevant edge cases.
+- Tests to add or update, including relevant edge cases (limited to tests needed to prove
+  the acceptance criteria; do not design regression tests unless requested — see Non-negotiable
+  rules).
 - Risks, compatibility concerns, and explicitly excluded work.
 
 Apply these design principles:
@@ -296,6 +345,10 @@ without unnecessary interruption.
 
 ## Gate 4 — Implement within the approved boundary
 
+During implementation, read narrowly: locate with search, then read only the line window the
+edit depends on (see Reading budget by phase). Reuse the Gate 3 anchors; do not re-read files,
+reports, or modules already understood in the design phase.
+
 During implementation:
 
 1. Keep the agreed requirements and scope visible. Re-check them before each meaningful
@@ -309,7 +362,8 @@ During implementation:
 5. Handle relevant invalid inputs, errors, resource cleanup, timeout, concurrency, and
    lifecycle behavior according to existing project conventions and confirmed requirements.
 6. Add or update tests alongside behavior changes. Prefer tests that prove the acceptance
-   criteria and catch the likely regression.
+   criteria and catch the likely regression. This covers required verification tests only;
+   unsolicited regression-test design remains out of scope.
 7. Do not alter unrelated files. Do not remove user changes. Do not run destructive commands
    or broad automated rewrites without explicit authorization.
 8. If implementation reveals a material ambiguity or contradicts the agreed design, stop and
@@ -357,6 +411,9 @@ The reviewer is read-only:
 - Give it the task and acceptance criteria, changed-file list/diff, and enough repository
   context to inspect the behavior independently. Do not feed it a pre-digested claim that
   the implementation is correct.
+- Scope its reading to the change: point it at the changed files/diff and the affected call
+  chain instead of asking for a whole-repository survey. It may widen the read when a concrete
+  review question requires it, and should say why.
 - Ask it to trace behavior from entry point through affected code and relevant
   callers/callees, not merely scan style or restate the diff.
 

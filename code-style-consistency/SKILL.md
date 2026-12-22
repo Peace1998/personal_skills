@@ -30,7 +30,9 @@ For anything beyond a one-line change, briefly summarize (3-5 bullets) the style
 
 Constraints to apply by default:
 
-- Match naming, comment language/density, and error-handling pattern found in Step 1
+- Match naming, comment density, and error-handling pattern found in Step 1
+- **Write code comments in short, clear Chinese** regardless of the neighboring file's language.
+  Keep them minimal and explain intent or constraints, not what the code already says
 - Do **not** rename, reorder, reformat, or "improve" existing code that isn't part of the requested change, even if it looks improvable
 - Do **not** introduce new third-party dependencies unless the task requires it and none of the existing dependencies cover it — call this out explicitly if it happens
 - Do **not** run compilation or build commands and do **not** add or update unit tests by default; perform these only when the user explicitly requests them
